@@ -1,0 +1,12 @@
+# Excel temporary / lock files
+~$*.xlsx
+~$*.xlsm
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local data dumps (keep the repo light)
+*.csv.bak

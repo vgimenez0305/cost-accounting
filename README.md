@@ -1,0 +1,103 @@
+# Material Price Variance Analysis — Smurfit Westrock (CIMA P1)
+
+Applying **CIMA P1 standard costing** to a real company: how much did changes in raw-material and energy prices in 2025 help or hurt **Smurfit Westrock**, the Dublin-headquartered paper-packaging group, compared with a 2024 standard?
+
+Built in **Excel + VBA**, using free public price data from **FRED**, with an optional switch to **Bloomberg** data.
+
+---
+
+## Key result
+
+| Input | Price variance (2025 vs FY2024 standard) |
+|---|---|
+| Recovered fibre (OCC) | **+418M USD** favourable |
+| European natural gas | **−39M USD** adverse |
+| **Total** | **≈ +379M USD favourable** |
+
+Cheaper recovered fibre more than made up for higher gas prices.
+
+---
+
+## Method
+
+**Standard price:** average FY2024 market price for each input.
+**Actual price:** average market price for each quarter of 2025.
+
+Material price variance (CIMA P1):
+
+```
+MPV = (Standard price − Actual price) × Actual quantity
+```
+
+A positive result is **favourable** (the input cost less than standard) and a negative result is **adverse**.
+
+Actual quantity is estimated as quarterly production × input consumption per tonne (see Assumptions).
+
+### Data sources
+
+| Input | Series | Source |
+|---|---|---|
+| Recovered fibre / OCC | `WPU0912` (PPI, recovered paper) | FRED, St. Louis Fed |
+| European natural gas | `PNGASEUUSDM` | FRED / IMF |
+
+Prices are downloaded from FRED's public CSV endpoint, so no API key is needed.
+
+---
+
+## Validation against management commentary
+
+The `Validation` sheet compares the model with what Smurfit Westrock management said about input costs in its **Q3 2025** results.
+
+- The **direction** matches: lower fibre costs helped and energy costs hurt.
+- The modelled **OCC benefit is about 3× management's figure**. The likely causes are:
+  - the production volume assumption (below)
+  - the PPI index tracking US prices, while a large share of the group's fibre is bought in Europe
+  - hedging, contracts and timing lags that market averages don't show
+
+The gap is the most useful part of the project: it shows where a simple standard-costing model stops matching reality and what a management accountant would need to look into next.
+
+---
+
+## Assumptions and limitations
+
+- **Production volume of 5.5 Mt per quarter** is the weakest input. It is a top-down estimate, and refining it from segment disclosures is the next step.
+- Market index prices stand in for the prices the company actually paid.
+- The model covers price variance only. Usage, mix and yield variances would need plant-level data, which isn't public.
+- The VBA loader uses `MSXML2` and `Scripting.Dictionary`, so it runs on **Windows Excel only**.
+- Bloomberg tickers are left blank and the Bloomberg mode hasn't been tested on a Terminal yet.
+
+---
+
+## Repository structure
+
+```
+├── SmurfitWestrock_P1_Price_Variances.xlsx   # main workbook
+├── vba/
+│   └── PriceLoader.bas                       # data loader (FRED / Bloomberg switch)
+└── README.md
+```
+
+## How to use
+
+1. Download `SmurfitWestrock_P1_Price_Variances.xlsx`.
+2. Open it in Excel for Windows and enable macros.
+3. In the material table on the `Config` sheet, set each driver's Bloomberg ticker and FRED series. Any driver without a Bloomberg ticker falls back to FRED automatically.
+4. Import `vba/PriceLoader.bas` if the macro isn't already in the workbook (Alt+F11 → File → Import File).
+5. Press **Alt+F8** and run `LoadPrices`. Monthly prices load into the `Prices` sheet, and the variance and validation sheets recalculate.
+
+To view the code without opening Excel, see [`vba/PriceLoader.bas`](vba/PriceLoader.bas).
+
+---
+
+## Skills demonstrated
+
+- CIMA P1: standard costing, variance analysis, interpreting favourable and adverse results
+- Turning public market data into a cost-performance view of a real company
+- Excel modelling and VBA automation (HTTP requests, CSV parsing)
+- Checking a model against management disclosures and explaining the gaps
+
+---
+
+*Independent educational project based on public data only. Not affiliated with or endorsed by Smurfit Westrock. Figures are estimates and are not investment advice.*
+
+**Author:** Vicente Nieto Giménez — Financial Analyst, CIMA (part-qualified), Dublin
