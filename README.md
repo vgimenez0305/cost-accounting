@@ -14,7 +14,7 @@ Built in **Excel + VBA**, using free public price data from **FRED**, with an op
 | European natural gas | **−39M USD** adverse |
 | **Total** | **≈ +379M USD favourable** |
 
-Cheaper recovered fibre more than made up for higher gas prices.
+Cheaper recovered fibre more than made up for higher gas prices. ![Material price variances by quarter, 2025 vs FY2024 standard](variance_chart.png)
 
 ---
 
@@ -23,7 +23,7 @@ Cheaper recovered fibre more than made up for higher gas prices.
 **Standard price:** average FY2024 market price for each input.
 **Actual price:** average market price for each quarter of 2025.
 
-Material price variance (CIMA P1):
+Material price variance:
 
 ```
 MPV = (Standard price − Actual price) × Actual quantity
