@@ -6,6 +6,7 @@ Built in **Excel + VBA**, using free public price data from **FRED**, with an op
 
 ---
 
+
 ## Key result
 
 | Input | Price variance (2025 vs FY2024 standard) |
