@@ -1,6 +1,6 @@
-# Material Price Variance Analysis — Smurfit Westrock (CIMA P1)
+# Material Price Variance Analysis — Smurfit Westrock
 
-Applying **CIMA P1 standard costing** to a real company: how much did changes in raw-material and energy prices in 2025 help or hurt **Smurfit Westrock**, the Dublin-headquartered paper-packaging group, compared with a 2024 standard?
+Applying **Standard costing** to a real company: how much did changes in raw-material and energy prices in 2025 help or hurt **Smurfit Westrock**, the Dublin-headquartered paper-packaging group, compared with a 2024 standard?
 
 Built in **Excel + VBA**, using free public price data from **FRED**, with an optional switch to **Bloomberg** data.
 
