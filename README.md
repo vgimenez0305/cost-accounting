@@ -14,7 +14,9 @@ Built in **Excel + VBA**, using free public price data from **FRED**, with an op
 | European natural gas | **−39M USD** adverse |
 | **Total** | **≈ +379M USD favourable** |
 
-Cheaper recovered fibre more than made up for higher gas prices. ![Material price variances by quarter, 2025 vs FY2024 standard](variance_chart.png)
+Cheaper recovered fibre more than made up for higher gas prices. The net benefit is equivalent to about **7.7% of FY2025 Adjusted EBITDA** (USD 4,939M).
+
+![Material price variances by quarter, 2025 vs FY2024 standard](variance_chart.png)
 
 ---
 
