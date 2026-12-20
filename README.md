@@ -61,6 +61,7 @@ The gap is the most useful part of the project: it shows where a simple standard
 ---
 
 ## Assumptions and limitations
+- **FY2024 OCC price of USD 95/t** converts the PPI index into USD per tonne. The OCC variance scales directly with it: at USD 80/t, the benefit falls from about +418M to about +350M.
 
 - **Production volume of 5.5 Mt per quarter** is the weakest input. It is a top-down estimate, and refining it from segment disclosures is the next step.
 - Market index prices stand in for the prices the company actually paid.
@@ -78,14 +79,10 @@ The gap is the most useful part of the project: it shows where a simple standard
 │   └── PriceLoader.bas                       # data loader (FRED / Bloomberg switch)
 └── README.md
 ```
-
-## How to use
-
-1. Download `SmurfitWestrock_P1_Price_Variances.xlsx`.
-2. Open it in Excel for Windows and enable macros.
-3. In the material table on the `Config` sheet, set each driver's Bloomberg ticker and FRED series. Any driver without a Bloomberg ticker falls back to FRED automatically.
-4. Import `vba/PriceLoader.bas` if the macro isn't already in the workbook (Alt+F11 → File → Import File).
-5. Press **Alt+F8** and run `LoadPrices`. Monthly prices load into the `Prices` sheet, and the variance and validation sheets recalculate.
+1. Download `SmurfitWestrock_P1_Price_Variances.xlsx` and open it in Excel for Windows.
+2. Import the macro: Alt+F11 → File → Import File → `vba/PriceLoader.bas`. Then save the workbook as `.xlsm` and enable macros.
+3. On the `Config` sheet, choose the data source in B3 and set each driver's Bloomberg ticker and FRED series. Any driver without a Bloomberg ticker falls back to FRED automatically.
+4. Press **Alt+F8** and run `LoadPrices`. Monthly prices load into the `Prices` sheet, and the variance and validation sheets recalculate.
 
 To view the code without opening Excel, see [`vba/PriceLoader.bas`](vba/PriceLoader.bas).
 
