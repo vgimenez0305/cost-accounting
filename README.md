@@ -62,8 +62,8 @@ The gap is the most useful part of the project: it shows where a simple standard
 ---
 
 ## Assumptions and limitations
-- **FY2024 OCC price of USD 95/t** converts the PPI index into USD per tonne. The OCC variance scales directly with it: at USD 80/t, the benefit falls from about +418M to about +350M.
 
+- **FY2024 OCC price of USD 95/t** converts the PPI index into USD per tonne. The OCC variance scales directly with it: at USD 80/t, the benefit falls from about +418M to about +350M.
 - **Production volume of 5.5 Mt per quarter** is the weakest input. It is a top-down estimate, and refining it from segment disclosures is the next step.
 - Market index prices stand in for the prices the company actually paid.
 - The model covers price variance only. Usage, mix and yield variances would need plant-level data, which isn't public.
@@ -76,10 +76,14 @@ The gap is the most useful part of the project: it shows where a simple standard
 
 ```
 ├── SmurfitWestrock_P1_Price_Variances.xlsx   # main workbook
+├── variance_chart.png                        # chart used in this README
 ├── vba/
 │   └── PriceLoader.bas                       # data loader (FRED / Bloomberg switch)
 └── README.md
 ```
+
+## How to use
+
 1. Download `SmurfitWestrock_P1_Price_Variances.xlsx` and open it in Excel for Windows.
 2. Import the macro: Alt+F11 → File → Import File → `vba/PriceLoader.bas`. Then save the workbook as `.xlsm` and enable macros.
 3. On the `Config` sheet, choose the data source in B3 and set each driver's Bloomberg ticker and FRED series. Any driver without a Bloomberg ticker falls back to FRED automatically.
@@ -88,7 +92,6 @@ The gap is the most useful part of the project: it shows where a simple standard
 To view the code without opening Excel, see [`vba/PriceLoader.bas`](vba/PriceLoader.bas).
 
 ---
-
 ## Skills demonstrated
 
 - CIMA P1: standard costing, variance analysis, interpreting favourable and adverse results
